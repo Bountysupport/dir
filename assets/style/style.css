@@ -1,0 +1,877 @@
+@font-face {
+    font-family: 'MabryPro';
+    src: url('../fonts/MabryPro-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* но фон (section, people и т.п.) остаётся */
+.slide:not(.open) section,
+.slide:not(.open) .people,
+.slide:not(.open) .strategy,
+.slide:not(.open) .experiences,
+.slide:not(.open) .brand-positioning,
+.slide:not(.open) .books-exhibitions,
+.slide:not(.open) .content-communications,
+.slide:not(.open) .design {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slide section {
+
+    height: 100%;
+}
+
+.slide section .block-top {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.slide.open .block-top {
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+.desktop-v {
+    background-size: 100%
+}
+
+.bg-zoom {
+    background-size: 105% !important;
+}
+
+
+
+section {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2vh 3vw;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Базовый оверлей для всех секций */
+section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* background: rgba(0, 0, 0, 0.20); */
+    z-index: 0;
+    transition: .3s;
+}
+
+/* ОТКЛЮЧАЕМ оверлей для секций внутри header и footer */
+#header section::before,
+#footer section::before {
+    content: none;
+    /* убираем псевдоэлемент */
+    background: none;
+    /* на всякий случай */
+}
+
+
+
+
+.tab-content strong{
+    display: block;
+    font-size: 16px;
+    margin-top: 40px;
+    font-weight: normal;
+}
+
+/* стало — добавили состояние .closing */
+.slide.open .compressed-title,
+.slide.closing .compressed-title {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* показываем только когда слайд уже полностью закрыт */
+/* .slide:not(.open):not(.closing) .compressed-title {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+} */
+
+/* приоритет z-index — чтобы закрывающийся слой не моргал */
+.slide.closing {
+    z-index: 4;
+}
+
+.page {
+    height: 100dvh;
+    display: flex;
+    color: #fff;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+
+
+.no-anim .slide {
+    transition: none !important;
+}
+
+.block-content {
+    display: none;
+}
+
+.block-content.show {
+    display: block;
+}
+
+.container-foto {
+    margin: 30px 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.container-foto.one {
+    width: 59%;
+    margin: 20px auto !important;
+    gap: 10px;
+}
+
+.container-foto.mob {
+    display: none;
+}
+
+.block-content img {
+    width: 100%;
+}
+
+.block-foto-abs {
+    position: relative;
+}
+
+
+.block-foto-abs span {
+    position: absolute;
+    bottom: 1%;
+    left: 1%;
+    right: 1%;
+    font-size: 14.8px;
+    color: white;
+
+}
+
+.block-content {
+    z-index: 10;
+    max-height: 83vh;
+    overflow-y: scroll;
+    padding: 15px 18px;
+    color: #282828;
+    background-color: white;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.block-content::-webkit-scrollbar {
+    display: none;
+}
+
+.tabs-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+
+.tab-content {
+    width: 60vw;
+    margin: 20px auto 0px auto;
+}
+
+
+.tab-content h2 {
+    font-size: 3.2vw;
+    /* 48px → 2.5vw */
+}
+
+.tab-content h3 {
+    font-weight: 500;
+    font-size: 2.2vw;
+    margin: 20px 0px 20px 0px;
+    /* 32px → 1.66vw */
+}
+
+.tab-content p {
+    font-size: 1.6vw;
+    /* 24px → 1.25vw */
+}
+
+.tabs-container {
+    overflow-y: scroll;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tabs-container::-webkit-scrollbar {
+    display: none;
+    /* WebKit */
+}
+
+
+.info-people img {
+    margin: 20px auto 10px auto;
+}
+
+.content-info-people {
+    display: flex;
+    gap: 15px;
+}
+
+.content-info-people.mob {
+    display: none;
+}
+
+.content-info-people h2 {
+    font-size: 24px;
+}
+
+.content-info-people p {
+    font-size: 16px;
+}
+
+.tabs-container span {
+    opacity: 0.5;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 18px;
+    margin-bottom: 60px;
+}
+
+.tabs-container span.active {
+    opacity: 1;
+}
+
+.tabs-container span:hover {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide {
+        transition: none;
+    }
+}
+
+.content {
+    padding: 15px 1%;
+}
+
+body {
+    font-family: 'MabryPro', sans-serif;
+}
+
+section {
+    width: 100%;
+    color: white;
+    padding: 15px 1.04%;
+}
+
+.block-bottom {
+    color: #282828;
+}
+
+.info-block-bottom {
+    width: 55%;
+    display: flex;
+    gap: 10%;
+    justify-content: space-between;
+}
+
+.info-block-bottom nav ul li {
+    font-size: 18px;
+}
+
+h2 {
+    font-size: 40px;
+    font-weight: 500;
+}
+
+span {
+    font-size: 20px;
+}
+
+.direction {
+    display: flex !important;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between !important;
+}
+
+.direction a,
+.direction a img {
+    width: 100%;
+}
+
+.direction a img {}
+
+.a-logo {
+    padding: 1%;
+}
+
+#header .block-bottom p {
+    width: 60vw;
+}
+
+.a-logo {
+    display: inline-block;
+    transform: translateY(-120%);
+    opacity: 0;
+
+    /* задержка, чтобы выглядело плавно */
+}
+
+@keyframes logoSlideDown {
+    0% {
+        transform: translateY(-120%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+@media(min-width: 1920px) {
+    .direction {
+        background-size: cover;
+    }
+}
+
+.content-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.block-bottom p {
+    text-align: left;
+    font-size: clamp(17px, 2vmin, 10vw);
+
+}
+
+.block-bottom span {
+    margin-top: auto;
+    font-size: 18px;
+    text-align: right;
+}
+
+/* Правый блок */
+.slide.open .block-bottom .info-block-bottom {
+    transform: translateX(100%);
+    animation-delay: 0.4s;
+    opacity: 0;
+}
+
+/* Левый блок (чуть симметричнее для баланса) */
+.slide.open .block-bottom p {
+
+    animation-delay: 0.4s;
+    opacity: 0;
+}
+
+.slide .block-bottom p {
+    font-size: 16px;
+
+}
+
+/* Ключевые кадры — с инерцией */
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+.people {
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+}
+
+.people .block-top {
+    position: absolute;
+    top: 15px;
+    left: 1.04%;
+    right: 1.04%;
+}
+
+.block-people {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2vh 3vw;
+    box-sizing: border-box;
+}
+
+.none-people-logo {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+
+
+
+.block-people {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.block-people h2 {
+    text-align: right;
+}
+
+/* верхний блок */
+.block-top {
+    display: flex;
+    align-items: center;
+    z-index: 10;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: left;
+}
+
+header .block-right-bt a,
+footer .block-right-bt a,
+header .block-right-bt button,
+footer .block-right-bt button {
+    color: #282828;
+}
+
+.block-right-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.block-right-bt {
+    display: flex;
+    align-items: center;
+}
+
+.block-right-bt button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+.block-right-bt a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: white;
+}
+
+@keyframes blockTopEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-900%);
+        /* сверху вниз */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.slide.open .block-top>*:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+.slide.open .block-top>*:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.slide.open .block-top>*:nth-child(3) {
+    animation-delay: 0.06s;
+}
+
+
+
+
+
+/* ===== Адаптив ===== */
+
+.slide:hover .section {
+    background-size: 108%;
+}
+
+.compressed-title {
+    position: absolute;
+    inset: 0;
+    font-size: 18px;
+    text-align: left;
+    line-height: 120%;
+    padding-left: 1%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    cursor: pointer;
+    z-index: 50;
+    transform-origin: center center;
+}
+
+
+#strategy .compressed-title {
+    background: linear-gradient(90deg,
+            rgba(108, 97, 187, 1) 0%,
+            /* начало — цвет */
+            rgba(108, 97, 187, 0) 100%
+            /* конец — прозрачный */
+        );
+}
+
+#brand-positioning .compressed-title {
+    background: -webkit-linear-gradient(90deg, rgb(67, 67, 67), rgba(0, 0, 0, 0) 100%);
+    background: -moz-linear-gradient(90deg, rgb(67, 67, 67), rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(90deg, rgb(67, 67, 67), rgba(0, 0, 0, 0) 100%);
+}
+
+#experiences .compressed-title {
+    background: -webkit-linear-gradient(90deg, #CF6247, rgba(207, 98, 71, 0) 100%);
+    background: -moz-linear-gradient(90deg, #CF6247, rgba(207, 98, 71, 0) 100%);
+    background: linear-gradient(90deg, #CF6247, rgba(207, 98, 71, 0) 100%);
+
+}
+
+#books-exhibitions .compressed-title {
+    background: -webkit-linear-gradient(90deg, #599EDC, rgba(89, 158, 220, 0) 100%);
+    background: -moz-linear-gradient(90deg, #599EDC, rgba(89, 158, 220, 0) 100%);
+    background: linear-gradient(90deg, #599EDC, rgba(89, 158, 220, 0) 100%);
+
+}
+
+#design .compressed-title {
+    background: -webkit-linear-gradient(90deg, #A42E1E, rgba(164, 46, 30, 0) 100%);
+    background: -moz-linear-gradient(90deg, #A42E1E, rgba(164, 46, 30, 0) 100%);
+    background: linear-gradient(90deg, #A42E1E, rgba(164, 46, 30, 0) 100%);
+
+}
+
+#content-communications .compressed-title {
+    background: -webkit-linear-gradient(90deg, #23765B, rgba(35, 118, 91, 0) 100%);
+    background: -moz-linear-gradient(90deg, #23765B, rgba(35, 118, 91, 0) 100%);
+    background: linear-gradient(90deg, #23765B, rgba(35, 118, 91, 0) 100%);
+
+}
+
+
+
+/* сам текст внутри */
+.compressed-title span {
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+
+
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.bottom-people-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.slide.open .bottom-people-item span,
+.slide.open .bottom-people-item h2 {
+    opacity: 0;
+    transform: translateX(80px);
+    animation: bottomPeopleEnter 0.6s ease-out forwards;
+}
+
+.slide.open .bottom-people-item span {
+    animation-delay: 0.2s;
+}
+
+.slide.open .bottom-people-item h2 {
+    animation-delay: 0.35s;
+}
+
+@keyframes bottomPeopleEnter {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+        /* с правой стороны */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bottom-people-item span {
+    background-color: white;
+    color: #282828;
+    padding: 15px;
+    font-size: 15px;
+}
+
+.people {
+    padding: 0px !important;
+}
+
+.footer img {
+    width: 100%;
+}
+
+
+
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    height: var(--hClosed, 0px);
+
+}
+
+.slide.open {
+    position: absolute;
+    top: var(--top, 0);
+    left: 0;
+    width: 100%;
+    height: var(--openH, 100dvh);
+    z-index: 5;
+
+}
+
+
+
+
+
+.no-anim .slide {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide {
+        transition: none;
+    }
+}
+
+.content {
+    padding: 15px 1%;
+}
+
+
+
+
+@media(max-width: 1000px) {
+    .content-info-people.mob {
+        display: flex;
+    }
+
+    .content-info-people.pk {
+        display: none;
+    }
+
+    .people {
+        flex-direction: column;
+    }
+
+    .content-info-people.mob {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 890px) {
+    .info-block-bottom nav ul {
+        display: none;
+    }
+
+    .info-block-bottom {
+        width: auto;
+    }
+
+
+}
+
+@media(max-width: 800px) {
+    .block-content {
+        bottom: 0px;
+        left: 10px;
+        right: 10px;
+
+    }
+
+    .tab-content h2 {
+        font-size: 30px;
+        /* 48px → 2.5vw */
+    }
+
+    .tab-content h3 {
+        font-weight: 500;
+        font-size: 19px;
+        /* 32px → 1.66vw */
+    }
+
+    .tab-content p {
+        font-size: 16px;
+        /* 24px → 1.25vw */
+    }
+
+    #header .block-bottom p {
+        width: 100%;
+    }
+
+    .block-bottom {
+        flex-direction: column-reverse;
+        height: 100%;
+    }
+
+    .block-bottom span {
+        text-align: left;
+        width: 100%;
+    }
+
+    .block-right-bt a {
+        width: auto;
+    }
+
+    header .block-right-bt {
+        width: 100%;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+    }
+
+
+}
+
+@media(max-width: 600px) {
+    .block-content {
+        max-height: 92vh;
+    }
+
+    .container-foto.one span {
+        font-size: 16px;
+    }
+
+    .mob {
+        display: flex;
+    }
+
+    .pk {
+        display: none;
+    }
+
+    h2 {
+        font-size: 35px;
+    }
+
+    .tab-content {
+        width: 100%;
+    }
+}
+
+@media(max-width:500px) {
+
+    .block-bottom p {
+        font-size: clamp(19px, 2vmin, 10vw);
+    }
+
+
+}
+
+@media(max-width:400px) {}
+
+.block-bottom-mobile .block-bottom-mobile-info a,
+.block-bottom-mobile .block-bottom-mobile-info img {
+    width: 90%;
+}
+
+.block-bottom-mobile-info {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 20px;
+}
+
+
+
+
+.bottom-people-item .people-span-city {
+    background: none !important;
+    padding: 0px !important;
+    color: white;
+}
+
+#people-slide-2 .people-span-city {
+    margin-top: auto;
+    margin-left: auto;
+}

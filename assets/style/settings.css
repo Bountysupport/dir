@@ -1,0 +1,45 @@
+/* перелистывание слайдов */
+.slide {
+        transition: height 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.slide.open {
+     transition: height 1s cubic-bezier(0.77, 0, 0.175, 1),
+        top 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+/* ------------------------------------------------------------------------ */
+
+/* анимация лого */
+.a-logo {
+    animation: logoSlideDown 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    animation-delay: 0.5s;
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* анимация текста под логотипом */
+.slide.open .block-bottom .info-block-bottom {
+    animation: slideInRight .4s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    animation-delay: 0.4s;
+}
+.slide.open .block-bottom p {
+    animation: slideInLeft .4s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    animation-delay: 0.4s;
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* 🟨 Когда слайд открыт — включаем анимацию выезда */
+.slide:not(#header):not(#footer) {
+  animation: slideUpAppear 1.2s cubic-bezier(0.9, 0, 0.1, 1) forwards;
+}
+
+@keyframes slideUpAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(50vh);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

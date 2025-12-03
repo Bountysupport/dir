@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плавная анимация поверх</title>
+    <link rel="stylesheet" href="assets/style/style.css">
+    <link rel="stylesheet" href="assets/style/reset.css">
+    <link rel="stylesheet" href="assets/style/swiper.css">
+    <link rel="stylesheet" href="assets/style/settings.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</head>
+<style>
+    .item-people1 {
+        background-image: url("assets/images/123123.jpg");
+        background-size: 100%;
+        transition: background-size 0.6s ease;
+        background-position: center;
+    }
+
+    .item-people2 {
+        background-size: 100%;
+
+        transition: background-size 0.6s ease;
+        background-image: url('assets/images/231231.jpg');
+
+    }
+
+    .item-people3 {
+        background-size: 100%;
+        transition: background-size 0.6s ease;
+        background-image: url('assets/images/321321.jpg');
+
+    }
+
+
+
+
+
+
+    section {
+        position: relative;
+    }
+
+    /* #strategy .compressed-title, */
+    .strategy::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: 1.8s ease;
+        transform: scale(1);
+        transition: transform 0.7s ease;
+        background: url('assets/images/3.jpg') center / cover no-repeat;
+    }
+
+    .slide.open section::before {
+        transition: 1.8s ease;
+        transform: scale(1.3);
+    }
+
+    /* #experiences .compressed-title, */
+    .experiences {
+        background: url('assets/images/2.jpg') center / cover no-repeat;
+    }
+
+    /* #brand-positioning .compressed-title, */
+    .brand-positioning {
+        background: url('assets/images/4.jpg') center / cover no-repeat;
+
+    }
+
+    /* #books-exhibitions .compressed-title, */
+    .books-exhibitions {
+        background: url('assets/images/442.jpg') center / cover no-repeat;
+    }
+
+    /* #content-communications .compressed-title, */
+    .content-communications {
+        background: url('assets/images/6.jpg') center / cover no-repeat;
+    }
+
+    .people {
+        background: url('assets/images/231231.jpg') center / cover no-repeat;
+    }
+
+    /* #design .compressed-title, */
+    .design {
+        background: url('assets/images/8.jpg') center / cover no-repeat;
+    }
+
+    @media(max-width: 1000px) {
+        .item-people1 {
+            background-image: url('assets/images/4324234.jpg');
+        }
+
+        .item-people2 {
+            background-image: url('assets/images/Rectangle 369.jpg');
+        }
+
+        .item-people3 {
+            background-image: url('assets/images/21321344.jpg');
+        }
+    }
+</style>
+
+<body>
+
+    <div class="page">
+        <main class="stack" id="stack">
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            <header id="header" class="direction slide open">
+                <a class="a-logo" href=""><img src="assets/images/direction black RGB 1.svg" alt="Direction logo"></a>
+                <div class="block-bottom content-between content">
+                    <p>We are a team of strategists, designers, and writers. We help ambitious <br> projects define
+                        their direction and express it through design, experience,<br> and communication. Below are some
+                        samples of our work.</p>
+                    <!-- <div class="info-block-bottom">
+
+                        <nav aria-label="Office locations">
+                            <ul>
+                                <li>Warszawa</li>
+                                <li>London</li>
+                                <li>Kyiv</li>
+                            </ul>
+                        </nav>
+                        <span>Have project on mind? Feel free to <a href="test.html">contact us</a></span>
+                    </div> -->
+                    <div class="block-right-bt">
+                        <a href="#">Contact us</a>
+                        <div class="block-right-btn">
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            <div id="strategy" class="slide">
+                <section name="Strategy: Destination Tashkent" class="strategy desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            <div id="brand-positioning" class="slide">
+                <section name="Brand: Sinfonia Varsovia" class="brand-positioning desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            <div id="experiences" class="slide">
+                <section name="Experiences, Services, Amenities: A Small Library in Wisconsin"
+                    class="experiences desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- --------------------------------------------------------------------------- -->
+            <div id="design" class="slide">
+                <section name="Design: Neutral" class="design desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+            
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            <div id="content-communications" class="slide">
+                <section name="Content and Comms: National Heritage Board of Poland"
+                    class="content-communications desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            
+            <div id="books-exhibitions" class="slide">
+                <section name="Books and Exhibitions: The Last Castle at The Royal Castle"
+                    class="books-exhibitions desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+            <!-- --------------------------------------------------------------------------- -->
+
+            <div id="people" class="slide">
+                <section name="About" class="people desktop-v">
+                    <div class="block-top">
+                        <a href="test.html"><img src="assets/images/direction black RGB 5.svg" alt=""></a>
+                        <div class="block-right-bt">
+                            <a href="#">Contact us</a>
+                            <button>EN</button>
+                            <button>PL</button>
+                        </div>
+                    </div>
+                    <div class="block-people item-people1"></div>
+                    <div class="block-people item-people2"></div>
+                    <div class="block-people item-people3"></div>
+                </section>
+            </div>
+
+            <!-- --------------------------------------------------------------------------- -->
+
+            <!-- контент слайда -->
+            <div class="block-content">
+                <div class="tabs-container">
+                    <span>Strategy</span>
+                    <span>Brands</span>
+                    <span>Experiences, services, amenities</span>
+                    <span>Design</span>
+                    <span>Content and Communications</span>
+                    <span>Books and exhibitions</span>
+                    <span>About</span>
+                </div>
+                <div class="tab-content"></div>
+            </div>
+            <!-- --------------------------------------------------------------------------- -->
+
+            <footer id="footer" class="slide">
+                <section class="footer">
+                    <div class="block-bottom content-between">
+                        <div class="info-block-bottom">
+                            <p>DIRECTION Sp. z o.o. ul. Bluszczańska 14 lok. 82 00-712 Warszawa, Poland.© 2025 Lorem
+                                Ipsum. All rights reserved. Excepte sint occaecat cupidatat non proident.</p>
+                        </div>
+
+                        <span>If you have a project in mind, or an idea for collaboration, feel free to<a
+                                href="test.html">contact us</a></span>
+                    </div>
+                    <a class="a-logo" href=""><img src="assets/images/direction black RGB 1.svg"
+                            alt="Direction logo"></a>
+                </section>
+            </footer>
+
+            <!-- --------------------------------------------------------------------------- -->
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+
+
+    <script>
+
+        const TAB_SPEED = 600;
+
+        function scrollActiveTabIntoView() {
+            const container = document.querySelector('.tabs-container');
+            const active = container.querySelector('span.active');
+            if (!active) return;
+
+            active.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",  
+                inline: "center"
+            });
+        }
+
+    </script>
+
+    <script>
+        const slides = [...document.querySelectorAll('.slide')];
+        const header = document.getElementById('header');
+        const footer = document.getElementById('footer');
+        const blockContent = document.querySelector('.block-content');
+
+        const EDGE_VH = 57;
+        const MID_VH = 100;
+        let current = 0;
+        let isAnimating = false;
+        let scrollTimeout = null;
+        let queuedSlideIndex = null;
+
+        function getOpenVH(i) {
+            return (slides[i] === header || slides[i] === footer) ? EDGE_VH : MID_VH;
+        }
+
+        function applyLayout() {
+            const dvh = window.innerHeight;
+            const openSlide = slides[current];
+
+            let visibleSlides = [...slides];
+            if (openSlide === header) visibleSlides = slides.filter(s => s !== footer);
+            if (openSlide === footer) visibleSlides = slides.filter(s => s !== header);
+
+            const closedCount = visibleSlides.length - 1;
+            const hClosedPx = ((100 - getOpenVH(current)) / closedCount) * dvh / 100;
+
+            slides.forEach(s => s.style.display = visibleSlides.includes(s) ? '' : 'none');
+
+            visibleSlides.forEach(s => {
+                s.style.removeProperty('z-index');
+                s.style.setProperty('--hClosed', hClosedPx + 'px');
+                s.style.removeProperty('--top');
+                s.style.removeProperty('--openH');
+                s.style.top = '0';
+                s.style.position = 'relative';
+            });
+
+            const openIndex = visibleSlides.indexOf(openSlide);
+            openSlide.style.setProperty('--openH', getOpenVH(current) + 'dvh');
+            openSlide.style.setProperty('--top', openIndex * hClosedPx + 'px');
+        }
+
+        function setStaggerIndices(slide) {
+            if (!slide) return;
+            slide.querySelectorAll('.card-item').forEach((el, i) => {
+                el.style.setProperty('--i', i);
+            });
+        }
+
+        function updateBlockContentVisibility(next) {
+            if (next === header || next === footer) {
+                blockContent.classList.remove('show');
+            }
+        }
+
+
+        function openSlideFn(index) {
+            if (isAnimating || index === current || index < 0 || index >= slides.length) return;
+
+            const prev = slides[current];
+            const next = slides[index];
+            updateBlockContentVisibility(next);
+
+            isAnimating = true;
+
+            setStaggerIndices(prev);
+            setStaggerIndices(next);
+
+            prev.classList.add('closing');
+            prev.classList.remove('open');
+
+            next.classList.add('open');
+            current = index;
+            applyLayout();
+
+            document.dispatchEvent(new CustomEvent("slideOpened", {
+                detail: { slide: next }
+            }));
+
+            const cards = prev.querySelectorAll('.card-item');
+            cards.forEach(card => {
+                card.style.animation = 'none';
+                void card.offsetWidth;
+                card.style.animation = '';
+            });
+
+            const onTransitionEnd = (e) => {
+                if (e.propertyName !== 'height') return;
+
+                prev.classList.remove('closing');
+
+                if (next !== header && next !== footer) {
+                    blockContent.classList.add('show');
+                }
+
+                const nextCards = next.querySelectorAll('.card-item');
+                let animationsLeft = nextCards.length;
+
+                if (animationsLeft === 0) {
+                    isAnimating = false;
+                    $('.tab-content').slideDown(TAB_SPEED);
+                    next.removeEventListener('transitionend', onTransitionEnd);
+                    return;
+                }
+
+                let unlocked = false;
+                const unlock = () => {
+                    if (unlocked) return;
+                    unlocked = true;
+                    isAnimating = false;
+                    next.removeEventListener('transitionend', onTransitionEnd);
+                };
+
+                nextCards.forEach(card => {
+                    card.addEventListener('animationend', () => {
+                        animationsLeft--;
+                        if (animationsLeft === 0) unlock();
+                    }, { once: true });
+                });
+
+                setTimeout(unlock, 2200);
+            };
+
+            next.addEventListener('transitionend', onTransitionEnd);
+        }
+
+        document.addEventListener('wheel', (e) => {
+            const scrollBox = document.querySelector('.block-content');
+
+            if (scrollBox) {
+                const scrollTop = scrollBox.scrollTop;
+                const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
+
+                if (scrollBox && maxScroll > 5) {
+
+                    const atBottom = scrollTop >= maxScroll - 2;
+                    const atTop = scrollTop <= 2;
+
+                    if ((e.deltaY > 0 && !atBottom) ||
+                        (e.deltaY < 0 && !atTop)) {
+                        return;
+                    }
+
+                }
+
+            }
+
+            if (isAnimating) return;
+            if (scrollTimeout) return;
+
+            scrollTimeout = setTimeout(() => scrollTimeout = null, 800);
+
+            let nextIndex = null;
+
+            // Тачпад даёт ~1-5, мышка — ~100
+            if (e.deltaY > 3 && current < slides.length - 1) {
+                nextIndex = current + 1;
+            } else if (e.deltaY < -3 && current > 0) {
+                nextIndex = current - 1;
+            }
+
+            if (nextIndex === null) return;
+
+            queuedSlideIndex = nextIndex;
+
+            $('.tab-content').stop(true, true).slideUp(TAB_SPEED, () => {
+                updateSlideContent(slides[queuedSlideIndex]);
+                openSlideFn(queuedSlideIndex);
+                queuedSlideIndex = null;
+            });
+        }, { passive: true });
+
+
+        document.documentElement.classList.add('no-anim');
+        applyLayout();
+        requestAnimationFrame(() => {
+            document.documentElement.classList.remove('no-anim');
+        });
+
+        window.addEventListener('resize', applyLayout);
+
+        document.addEventListener('keydown', e => {
+            if (isAnimating) return;
+            if (scrollTimeout) return;
+
+            let nextIndex = null;
+
+            if (e.key === 'ArrowDown' && current < slides.length - 1) {
+                nextIndex = current + 1;
+            }
+            else if (e.key === 'ArrowUp' && current > 0) {
+                nextIndex = current - 1;
+            }
+
+            if (nextIndex === null) return;
+
+            scrollTimeout = setTimeout(() => scrollTimeout = null, 800);
+
+            queuedSlideIndex = nextIndex;
+
+            $('.tab-content').stop(true, true).slideUp(TAB_SPEED, () => {
+                updateSlideContent(slides[queuedSlideIndex]);
+                openSlideFn(queuedSlideIndex);
+                queuedSlideIndex = null;
+            });
+        });
+
+
+        slides.forEach((s, i) => {
+            s.addEventListener('click', () => {
+                if (!isAnimating && i !== current) {
+
+                    $('.tab-content').stop(true, true).slideUp(TAB_SPEED, () => {
+                        updateSlideContent(slides[i]);
+                        openSlideFn(i);
+                    });
+
+                }
+            });
+        });
+
+
+        slides.forEach(slide => {
+            const section = slide.querySelector(".desktop-v");
+
+            if (!section) return;
+
+            const title = section.getAttribute("name");
+
+            if (!title) return;
+
+            const compressedTitle = document.createElement("span");
+            compressedTitle.className = "compressed-title";
+            compressedTitle.textContent = title;
+
+            slide.appendChild(compressedTitle);
+        });
+        // Теперь compressed-title существует и мы можем вешать hover
+        slides.forEach(slide => {
+            const title = slide.querySelector(".compressed-title");
+            const section = slide.querySelector(".desktop-v");
+            const peopleBlocks = slide.querySelectorAll(".block-people");
+            if (!title || !section) return;
+
+            title.addEventListener("mouseenter", () => {
+                section.classList.add("bg-zoom");
+                peopleBlocks.forEach(p => p.classList.add("bg-zoom"));
+            });
+
+            title.addEventListener("mouseleave", () => {
+                section.classList.remove("bg-zoom");
+                peopleBlocks.forEach(p => p.classList.remove("bg-zoom"));
+            });
+        });
+
+
+    </script>
+
+    <script>
+
+        const slideContent = {
+            "strategy": {
+                tabIndex: 0,
+                title: "Destination Tashkent",
+                subtitle: "Direction was invited by one of the largest Uzbek private holding companies, with a major portfolio of real estate and significant experience in hospitality, to come up with a comprehensive strategy of capitalizing on tourism.",
+                text: `
+                With Uzbekistan’s opening in 2018, the country is destined to become a major tourist destination. Its amazing architecture, sophisticated cuisine, and ancient crafts attract more visitors each year. But with Samarkand and Bukhara being home to most of Uzbekistan's ancient monuments, the capital, Tashkent, is mostly missing out on this boom. Its ancient core was almost completely destroyed in the 1966 earthquake. Tashkent was rebuilt as a Socialist modernist gem and is the commercial and political capital of the country, but for most international visitors, it’s just a place to land. And with Samarkand soon opening its new airport, Tashkent will lose even this role.
+                After comprehensive research (data is still often hard to find in Uzbekistan), Direction suggested a strategy building on the city’s existing strengths. For people from across Central Asia, Tashkent is the region’s big city: a hub for culture, shopping, and a sense of freedom. Half of them come with children. Most belong to the growing middle class — the real engine of the region’s future development.
+                The strategy proposed positioning Tashkent as the "Center of Central Asia." Direction then developed a series of project proposals — from hotels catering primarily to visitors from neighboring countries and Uzbekistani regions to attractions like the dinosaur museum inspired by the region’s paleontological history.
+                Direction’s engagement with Central Asia is an ongoing love affair, so we hope to take some of these projects to the next phase and move from positioning and strategy to spatial and experience design.
+                <strong>Photo by Max Avdeev, featuring Oksana A. Kim, courtesy of both parties.</strong>
+                `
+            },
+            "brand-positioning": {
+                tabIndex: 1,
+                title: "Sinfonia Varsovia",
+                subtitle: "Founded by Yehudi Menuhin, led by Krzysztof Penderecki, Sinfonia Varsovia is known as the most adventurous orchestra in the world. It played on airplanes, volcanoes, and in Fukushima, carrying music into places no one expected to hear it. Now it’s building a permanent home in Warsaw, and Direction was tasked to help redefine the venerable brand for this new chapter.",
+                text: `Atelier Thomas Pucher is designing its new campus — a space that will anchor the orchestra in the city’s daily life. The project includes five historic buildings, several concert halls, the largest of which has 1877 seats, and a park. It’s a bold shift: new audiences, a permanent address, and a chance to grow the community. But it also brings risk — staying true to the spirit of adventure while becoming a landmark and an institution.
+                Direction helped to merge the live music, the ambitious building, and the orchestra’s legacy into one brand. The challenge was transformation — from a fast, agile ensemble into a rooted cultural institution, without losing its spark. Every layer had to work in harmony, preserving the energy that made Sinfonia Varsovia unique, while giving it a new, lasting identity.
+                We created a coherent brand strategy with a clear framework for all its aspects, from programming and education to architecture and communication. At its core stands the brand essence: “Adventure with music.” The strategy is already in use, coordinating the work on all the things that define the brand – from interior design, through naming, to tone of voice, and choice of partners. It gives the team a simple, practical tool for building a consistent and confident brand every day.
+                <strong>Photo by Grzesiek Mart, courtesy of Sinfonia Varsovia.</strong>
+                
+                `
+            },
+            "experiences": {
+                tabIndex: 2,
+                title: "A Small Library in Wisconsin",
+                subtitle: "In real estate, experience exists whether you design it or not. It’s what happens beyond architecture: how staff speak to residents, what music plays in the lobby, who runs the café next door. Designing experience means shaping how people feel in a place — through sound, service, and small choices that together define what it’s like to live there.",
+                text: `Direction was designing numerous projects for an American client, an ambitious developer. The smallest of them was helping create a library for residents: a shared living room, a place to meet, read, and slow down; a space with unique character, where people want to stay. A good library is mostly about experience — and, more precisely, about what books you find inside.
+                We curated the collection to reflect the developer’s brand — focused on wellbeing and thoughtful living. Every title was chosen for its relevance to different groups of residents. Books were verified for quality and design, so the library feels coherent, inspiring, and pleasant to use. We also developed guidelines on using the library, borrowing books, and expanding the collection.
+                What came out is a type of project we really love: small, but unique, remembered, and with impact. Today, the library is much used and cherished by the residents.
+                <strong>Photo by Grzesiek Mart, courtesy of Sinfonia Varsovia.</strong>
+                `
+            },
+            "design": {
+                tabIndex: 3,
+                title: "Neutral",
+                subtitle: "Have you ever met a real estate developer who's utterly idealistic – and serious about it? Neutral is like that. They build healthy, sustainable homes – and the tallest mass timber tower in North America. .",
+                text: `
+                Working for Neutral, we've probably touched upon everything a real estate brand might ever need. Visual identity, brand architecture, website, merch, tone of voice, investor decks, construction fences, even a podcast.
+                <div class="container-foto pk">
+                    <div class="block-foto-abs ">
+                        <img src="assets/images/12345.jpg">
+                        <span>The brand uses photography and color to show what healthy living feels like, not just to showcase buildings. </span>
+                    </div>
+                    <div class="block-foto-abs">
+                        <img src="assets/images/123456.jpg">
+                        <span>Neutral speaks to investors, residents, and the expert world at once…</span>
+                    </div>
+                    <div class="block-foto-abs">
+                        <img src="assets/images/1234567.jpg">
+                        <span>…so the podcast and investor materials follow one clear voice and one visual system. </span>
+                    </div>
+                    <div class="block-foto-abs">
+                        <img src="assets/images/12345678.jpg">
+                        <span>Credit Solutions: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>
+                    </div>
+                </div>
+
+                <div class="container-foto mob">
+                    <div class="block-foto-abs ">
+                        <img src="assets/images/Frame 29635.jpg"">
+                        <span>The brand uses photography and color to show what healthy living feels like, not just to showcase buildings. </span>
+                    </div>
+                    <div class="block-foto-abs">
+                        <img src="assets/images/Frame 29636.jpg"">
+                        <span>Neutral speaks to investors, residents, and the expert world at once…</span>
+                    </div>
+                    <div class="block-foto-abs">
+                        <img src="assets/images/Frame 29638.jpg"">
+                        <span>…so the podcast and investor materials follow one clear voice and one visual system. </span>
+                    </div>
+                    <div class="block-foto-abs">
+                        <img src="assets/images/Frame 29640.jpg"">
+                        <span>Credit Solutions: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>
+                    </div>
+                </div>
+                Credit Solutions: Lorem ipsum dolor sit amet, consectetur adipiscing elit, se d do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                `
+            },
+            "content-communications": {
+                tabIndex: 4,
+                title: "National Heritage Institute",
+                subtitle: "We’ve just begun working with the Polish National Heritage Institute (NID) — a prestigious national institution with 19 regional branches and nearly 300 staff. NID’s remit connects deeply with culture, history, and public service. Our task is to make its voice clear and impactful.",
+                text: `What NID does is complex and wide-ranging: it manages registers of monuments, defines conservation standards, documents archaeology, landscapes, and living traditions. Our challenge is to design its communication so it resonates both inside Poland and internationally — so that people see heritage not only as old buildings, but as a living part of their daily lives.
+                Our goal is twofold: to build strong recognition for NID in Poland, and to redefine what “Polish heritage” means today. This includes monuments, landscapes, crafts, and living traditions that surround us.
+                The work with NID has just begun, but it’s already opening new directions. Together, we’re exploring how heritage can speak in a modern, engaging way, across all channels and audiences. The first ideas are taking shape, and each step reveals how much potential lies in telling the story of Polish heritage anew. More to come soon.
+                <strong>Photo by Mariusz Cieszewski.</strong>
+                `
+            },
+             "books-exhibitions": {
+                tabIndex: 5,
+                title: "The Last Castle at the Royal Castle",
+                subtitle: "The Royal Castle in Warsaw is one of  Poland’s most prestigious institutions. The new leadership wants to open it with exhibitions that speak to the present as much as to history. Direction was invited to help bring the Castle to a wider public.",
+                text: `
+                <div class="container-foto one">
+                    <img src="assets/images/321.jpg">
+                    <span>The Last Castle exhibition poster</span>
+                </div> 
+                Our initial research led us to look into what a castle is and what it means in Poland. The answer was clear: Poles can’t get enough of them. Dozens of new castles rise – some as reconstructions, others from pure imagination. Across political and aesthetic divides, castles remain the one architectural ambition everyone agrees on.
+                The project documents Poland's enduring castle obsession, tracking it from early 20th-century fantasies, through the hundreds of buildings with recognizable towers and sometimes even drawbridges built all over the country in the last 30 years, and finally to today’s digital fortresses in Polish video games.
+                As curators and designers, we are currently at work on the exhibition and its accompanying book. Titled “The Last Castle,” the show looks at the nostalgia, ambition, and search for identity revealed in these structures. This exhibition will open at the Tin-Roofed Palace of the Royal Castle in March 2026.
+                <strong>Photo by Nicolas Grospierre, courtesy of the Royal Castle in Warsaw.</strong>
+                `
+            },
+            "people": {
+                tabIndex: 6,
+                html: `
+                <div class="content-info-people pk">
+                    <div class="info-people">
+                        <h2>Kuba Snopek, Warszawa</h2>
+                        <p>Urban planner and author of books on 20th-century architecture. Co-founder of Direction,
+                            Fulbright scholar, graduate of the Strelka Institute and the University of California, Berkeley.
+                            Led international research, exhibition, and design projects, and served as programme director at
+                            the Kharkiv School of Architecture (2018–2021).</p>
+                    </div>
+                    <div class="info-people">
+                        <h2>Ilya Oskolkov-Tsentsiper, London</h2>
+                        <p>Designer working across brands, services, public spaces, and digital products. Co-founder of
+                            Afisha magazine and the Strelka Institute for Media, Architecture and Design. Graduate in
+                            Cultural Policy at the Université de Bourgogne. Led projects for cultural institutions,
+                            technology companies, and large organisations in Europe and the United States.</p>
+                    </div>
+                    <div class="info-people">
+                        <h2>Mykhailo Smetana, Kyiv</h2>
+                        <p>Brand strategist and graphic designer. Creator of dozens of brand identities and hundreds of
+                            graphic design projects, including books, magazines, websites, and apps. Graduate of the Kyiv
+                            Academy of Decorative and Applied Arts. Known for a deep interest in textile culture and carpet
+                            craftsmanship, which informs a material-oriented approach to design.</p>
+                    </div>
+                </div>
+
+                <div class="content-info-people mob">
+                    <div class="info-people">
+                        <img src="assets/images/4324234.jpg">
+                        <h2>Kuba Snopek, Warszawa</h2>
+                        <p>Urban planner and author of books on 20th-century architecture. Co-founder of Direction,
+                            Fulbright scholar, graduate of the Strelka Institute and the University of California, Berkeley.
+                            Led international research, exhibition, and design projects, and served as programme director at
+                            the Kharkiv School of Architecture (2018–2021).</p>
+                    </div>
+                    <div class="info-people">
+                        <img src="assets/images/Rectangle 369.jpg">
+                        <h2>Ilya Oskolkov-Tsentsiper, London</h2>
+                        <p>Designer working across brands, services, public spaces, and digital products. Co-founder of
+                            Afisha magazine and the Strelka Institute for Media, Architecture and Design. Graduate in
+                            Cultural Policy at the Université de Bourgogne. Led projects for cultural institutions,
+                            technology companies, and large organisations in Europe and the United States.</p>
+                    </div>
+                    <div class="info-people">
+                        <img src="assets/images/21321344.jpg">
+                        <h2>Mykhailo Smetana, Kyiv</h2>
+                        <p>Brand strategist and graphic designer. Creator of dozens of brand identities and hundreds of
+                            graphic design projects, including books, magazines, websites, and apps. Graduate of the Kyiv
+                            Academy of Decorative and Applied Arts. Known for a deep interest in textile culture and carpet
+                            craftsmanship, which informs a material-oriented approach to design.</p>
+                    </div>
+                </div>
+                `
+            }
+        };
+
+
+        function updateSlideContent(slideElement) {
+            const id = slideElement.id;
+            const data = slideContent[id];
+            if (!data) return;
+
+            const tab = document.querySelector(".tab-content");
+
+            if (data.html) {
+                tab.innerHTML = data.html;
+                tab.style.width = "100%";
+            }
+            else {
+                tab.style.width = ""; tab.innerHTML = `
+                    <h2>${data.title}</h2>
+                    <h3>${data.subtitle}</h3>
+                    <p>${data.text}</p>
+                `;
+            }
+
+            const tabs = document.querySelectorAll(".tabs-container span");
+            tabs.forEach(t => t.classList.remove("active"));
+            if (typeof data.tabIndex === "number") {
+                tabs[data.tabIndex].classList.add("active");
+                scrollActiveTabIntoView();
+
+            }
+        }
+
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const openSlide = document.querySelector(".slide.open");
+            if (openSlide && slideContent[openSlide.id]) {
+                updateSlideContent(openSlide);
+            }
+            scrollActiveTabIntoView();
+        });
+    </script>
+
+</body>
+
+</html>
